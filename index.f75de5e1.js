@@ -6,14 +6,9 @@ const thead = [
 const bodyTable = document.querySelector("tbody");
 thead.forEach((element, index)=>{
     element.addEventListener("click", ()=>{
-        const columnName = element.innerText;
-        // console.log(columnName);
-        // if (element.innerText !== columnName) {
-        //   element.setAttribute(
-        //     'sort',
-        //     element.getAttribute('sort') === 'ASC' ? 'DESC' : 'ASC',
-        //   );
-        // }
+        thead.forEach((el)=>{
+            if (el !== element) el.removeAttribute("sort");
+        });
         if (!element.hasAttribute("sort")) element.setAttribute("sort", "ASC");
         const tbody = [
             ...bodyTable.querySelectorAll("tr")
@@ -182,16 +177,12 @@ function showNotification(message, description, type) {
     setTimeout(()=>notification.remove(), 4000);
 }
 // select row
-const rows = document.querySelectorAll("tbody tr");
-rows.forEach((element)=>{
-    element.addEventListener("click", ()=>{
-        const activeElement = document.querySelector(".active");
-        if (element.classList.contains("active")) element.classList.add("active");
-        else {
-            element.classList.add("active");
-            if (activeElement) activeElement.classList.remove("active");
-        }
-    });
+bodyTable.addEventListener("click", (e)=>{
+    const activeElement = document.querySelector(".active");
+    const row = e.target.closest("tr");
+    if (!row) return;
+    if (activeElement) activeElement.classList.remove("active");
+    e.target.closest("tr").classList.add("active");
 });
 
 //# sourceMappingURL=index.f75de5e1.js.map
